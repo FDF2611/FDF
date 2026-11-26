@@ -98,7 +98,7 @@ const CATS=[
 ["ワルツ・クォーター・ターン","12カウント(4小節)","12歩で、1・2・3を4回、4小節分です。"],
 ["シャッセ・フロム・PP","1・2・&・3・1(5歩)","タイミングは1・2・&・3・1の5歩で、2と3の間に&が入ります。"]]},
 {n:"スローとクイック",t:"m",d:[
-["ウォーク(1歩)","スロー(2拍分)","フォックストロットのスローは2拍分です。"],
+["ウォーク(1歩)","スロー(2拍分)","スローフォックストロットのスローは2拍分です。"],
 ["フェザーステップ","S・Q・Q(合計4拍)","2+1+1で4拍です。"],
 ["クイック(1歩)","1拍分","クイックは1拍分です。"],
 ["S・S・Q・Q","合計6拍","2+2+1+1で6拍です。"]]}]},
@@ -392,7 +392,7 @@ C("女子のフィガー・選択","ステップ(女子)",[
 ["アレマーナで、女子の1歩目は?",["右足 左足にクローズ","左足 前進","右足 前進","左足 後退"],0,"1歩目は右足 左足にクローズ、2歩目は左足 前進、3歩目は右足 前進です。"],
 ["ホッキー・スティックで、女子の6歩目は?",["左足 オープン・ポジションで後退","右足 左足にクローズ","左足 前進","右足 前進"],0,"6歩目は左足 オープン・ポジションで後退し、体の回転を完了します。"]])
 ];
-const T=O[6];T.L.push(L(0,2,undefined,"スローとクイック(フォックストロット)"));
+const T=O[6];T.L.push(Object.assign(L(0,2,undefined,"スローフォックストロット"),{sq:"は、どれにあたる?"}));
 const SG=(A,g,title,N)=>{const src=A.filter(l=>l.g===g),cl=n=>n.replace(/・つなぐ|・選択/,""),pairs=[],qs=[],seen=new Set();
 const allR=[].concat(...src.filter(l=>l.t==="m").map(l=>l.d.map(x=>x[1])));
 const FW=r=>/^[HT・]+$/.test(r),PART=t=>/歩目|4〜6歩/.test(t),who=g.includes("男子")?"男子":"女子";
@@ -400,7 +400,7 @@ const cE=new Set([].concat(...src.filter(l=>l.t==="c").map(l=>l.d.map(q=>q[3])))
 src.slice().sort((x,y)=>(y.t==="m")-(x.t==="m")).forEach(l=>{if(l.t==="c")l.d.forEach(q=>{const ca=q[1][q[2]],f0=figFor(q[0]);if(FW(ca)&&(PART(q[0])||fk.some(([b,r])=>r===ca&&q[0].includes(b))))return;if(!seen.has(q[3])){seen.add(q[3]);qs.push(f0&&g!=="x"?q.slice(0,4).concat([f0]):q)}});
 else if(l.t==="m")l.d.forEach(([a,r,e])=>{if(FW(r)){const bs=a.replace(/\(.*?\)/g,"");if(PART(a)||fk.some(([b,x])=>b===bs&&x===r))return;fk.push([bs,r])}const lb=/^\d歩目$/.test(a)?cl(l.n)+" "+a:a;pairs.push([lb,r,e]);
 if(seen.has(e)||(cE.has(e)&&!FW(r)))return;seen.add(e);const o=[r],pk=A=>A.forEach(x=>{if(o.length<4&&x!==r&&!o.includes(x)&&(!FW(r)||(FW(x)&&x.includes("・"))))o.push(x)});if(DX[r])pk(DX[r]);else{pk(shuf(l.d.map(x=>x[1]).filter(x=>kd(x)===kd(r))));pk(shuf(allR.filter(x=>kd(x)===kd(r))))}pk(l.d.map(x=>x[1]));
-const st=FW(r)?who+"の"+a+"のフットワーク(トウ・ヒール)は?":(/歩目/.test(lb)||lb.length>=10)?"「"+lb+"」は?":cl(l.n)+":「"+lb+"」は?";qs.push([st,o,0,e,g!=="x"?figFor(st):undefined])})});
+const st=FW(r)?who+"の"+a+"のフットワーク(トウ・ヒール)は?":l.sq?cl(l.n)+"で、「"+lb+"」"+l.sq:(/歩目/.test(lb)||lb.length>=10)?"「"+lb+"」は?":cl(l.n)+":「"+lb+"」は?";qs.push([st,o,0,e,g!=="x"?figFor(st):undefined])})});
 return[{n:title,g:g==="x"?undefined:g,t:"c",N,d:qs}]};
 const FX=A=>{const gs=[...new Set(A.map(l=>l.g))];return[].concat(...gs.map(g=>{const s=A.filter(l=>l.g===g);if(g==="ステップ(男子)"||g==="ステップ(女子)")return SG(s,g,"ステップ問題(ランダム7問)",7);if(g==="リズム"&&s.length>1)return[{n:"リズム総合(ゲーム+問題)",g,t:"x",parts:s}];if(s.length>1&&s.every(l=>l.t==="c"||l.t==="m"))return SG(s,g,g+"(ランダム8問)",8);return s}))};
 const PL=(ls,n,N)=>SG(ls.map(l=>Object.assign({},l,{g:"x"})),"x",n,N);
